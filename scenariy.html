@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>По какому сценарию я живу</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0e0c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e8c64f' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one column. Intro → one statement per screen with a 5-step frequency scale → profile (3 bars), sphere matrix, scenario portraits */
+:root{--bg:#F4F1EA;--surface:#FFFFFF;--ink:#1C1F2B;--muted:#5B6072;--line:#E0DACD;--acc:#24345C;--win:#2F7D55;--non:#B7791F;--los:#B0413E;--on:#FFFFFF;--shadow:rgba(28,31,43,.12);--display:'Unbounded',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141C;--surface:#1B1E2A;--ink:#EEEAE2;--muted:#A6AABA;--line:#2D3142;--acc:#8FA8E6;--win:#4CC27F;--non:#E3AE4A;--los:#EE7470;--on:#12141C;--shadow:rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141C;--surface:#1B1E2A;--ink:#EEEAE2;--muted:#A6AABA;--line:#2D3142;--acc:#8FA8E6;--win:#4CC27F;--non:#E3AE4A;--los:#EE7470;--on:#12141C;--shadow:rgba(0,0,0,.45);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:10px;flex-direction:row;align-items:center;gap:12px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.prog{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.prog span{display:block;height:100%;background:var(--acc);transition:width .35s}
+.cnt{font:600 14px var(--body);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+h1{font:800 clamp(28px,6.4vw,42px)/1.1 var(--display);margin:0;text-wrap:balance}
+h2{font:800 clamp(21px,4.6vw,26px)/1.2 var(--display);margin:0;text-wrap:balance}
+h3{font:600 17px/1.3 var(--display);margin:0}
+p{margin:0}.lead{color:var(--muted);max-width:62ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sc{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sc b{font:800 15px var(--display);color:var(--c)}.sc span{font-size:14px;color:var(--muted)}.sc q{font-style:italic;font-size:14px}
+.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:62ch}
+.card{background:var(--surface);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 10px 30px var(--shadow);animation:in .35s ease}
+@keyframes in{from{transform:translateY(10px);opacity:0}}
+.sph{align-self:flex-start;font:600 13px var(--body);padding:4px 12px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.st{font:600 clamp(19px,4.4vw,23px)/1.4 var(--display);text-wrap:pretty}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.opt{min-height:64px;padding:8px 4px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1.2 var(--body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .12s,border-color .15s,background .15s}
+.opt i{width:calc(10px + var(--k)*4px);height:calc(10px + var(--k)*4px);border-radius:50%;border:2px solid var(--acc);display:block}
+.opt:hover{transform:translateY(-2px);border-color:var(--acc)}
+.opt.sel{background:var(--acc);border-color:var(--acc);color:var(--on)}.opt.sel i{background:var(--on);border-color:var(--on)}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{min-height:50px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px var(--body);cursor:pointer;transition:transform .12s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}.btn:active:not(:disabled){transform:scale(.97)}.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn.sm{min-height:40px;font-size:14px;padding:0 14px}
+:focus-visible{outline:3px solid var(--non);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:12px;align-items:center}
+.bar b{font:600 15px var(--display);color:var(--c)}
+.track{height:16px;border-radius:8px;background:var(--line);overflow:hidden}.track span{display:block;height:100%;background:var(--c);border-radius:8px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar em{font:800 18px var(--display);font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.hero{background:var(--surface);border-radius:20px;padding:24px;border-left:8px solid var(--c);display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px var(--shadow)}
+.hero .lbl{color:var(--c)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;font-variant-numeric:tabular-nums}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:center}th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+td.top{font-weight:800}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+details.box summary{cursor:pointer;font:600 17px var(--display);list-style:none}
+details.box summary::after{content:" +";color:var(--muted)}details[open].box summary::after{content:" −"}
+.port{border-top:5px solid var(--c)}.port h3{color:var(--c)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:560px){.trio{grid-template-columns:1fr}.scale{grid-template-columns:1fr}.opt{flex-direction:row;justify-content:flex-start;min-height:52px;padding:0 16px;gap:12px}.opt i{width:16px;height:16px}.bar{grid-template-columns:1fr 54px}.bar .track{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="lbl">Сценарий</span><div class="prog" aria-hidden="true"><span id="pg" style="width:0%"></span></div><span class="cnt" id="cnt"></span></div></header>
+<main class="wrap" id="app"></main>
+
+<script>
+const SC={w:['Победитель','var(--win)'],n:['Непобедитель','var(--non)'],l:['Неудачник','var(--los)']};
+const SPH={job:'Работа и деньги',rel:'Отношения',life:'Цели и я сам'};
+const SCALE=['Никогда','Редко','Иногда','Часто','Почти всегда'];
+/* [сфера, сценарий, утверждение] — по 4 на каждую пару «сфера × сценарий» */
+const Q=[
+['job','w','Когда я ставлю цель в работе или деньгах, я заранее знаю, по какой цифре и к какому сроку пойму, что достиг её.'],
+['job','w','Если проект не получился, я разбираю, что сделал не так, и пробую снова, но уже по-другому.'],
+['job','w','Я берусь за задачи, где реально могу не справиться, если выигрыш того стоит.'],
+['job','w','У меня есть запасной план на случай неудачи, и это не мешает мне выкладываться в основном.'],
+['job','n','Я много работаю, но через год обычно оказываюсь примерно там же, где был.'],
+['job','n','Я выбираю стабильность, даже когда понимаю, что способен на большее.'],
+['job','n','Когда дело начинает расти всерьёз, я притормаживаю: «не стоит высовываться», «и так нормально».'],
+['job','n','Я успокаиваю себя мыслью: «Ну, по крайней мере, у меня стабильно» или «зато не хуже, чем у других».'],
+['job','l','Мои вложения, проекты или работа заканчиваются потерями, и потом похожая история повторяется.'],
+['job','l','Я думаю: «Если бы у меня были связи, стартовый капитал или другие условия, я бы уже…»'],
+['job','l','Деньги уходят у меня быстрее, чем я успеваю почувствовать, что они есть.'],
+['job','l','В неудачах на работе я чаще вижу вину руководства, коллег, рынка или обстоятельств, чем свою.'],
+['rel','w','Если в отношениях мне что-то не подходит, я прямо говорю об этом и предлагаю, что изменить.'],
+['rel','w','Я могу выйти из отношений или дружбы, которые меня разрушают, и не застреваю в них годами.'],
+['rel','w','После ссоры я могу первым признать свою часть и не чувствую себя при этом униженным.'],
+['rel','w','Я знаю, каких отношений хочу, и это видно по людям, которых я выбираю.'],
+['rel','n','Я избегаю конфликтов, даже если из-за этого долго терплю то, что меня не устраивает.'],
+['rel','n','Мои отношения «нормальные»: без больших проблем, но и без настоящей близости.'],
+['rel','n','Важный разговор я откладываю «до подходящего момента», который так и не наступает.'],
+['rel','n','Я много делаю для других, но попросить что-то для себя мне трудно.'],
+['rel','l','В отношениях с разными людьми у меня повторяется один и тот же сюжет: меня используют, предают или охладевают ко мне.'],
+['rel','l','Я ловлю себя на мысли: «Мне просто не везёт с людьми».'],
+['rel','l','Я остаюсь там, где мне плохо, дольше, чем стоило бы, и выхожу оттуда с большими потерями.'],
+['rel','l','В конфликте я чувствую себя то обиженным, то виноватым, но редко тем, кто может что-то изменить.'],
+['life','w','Когда я обещаю себе что-то (спорт, обучение, режим), я довожу это до результата.'],
+['life','w','Я могу назвать две-три цели, которых достиг за последний год, и знаю свою следующую.'],
+['life','w','Ошибку я воспринимаю как информацию («теперь я знаю, как не надо»), а не как приговор себе.'],
+['life','w','Важные решения в своей жизни я принимаю сам, а не жду, пока обстоятельства решат за меня.'],
+['life','n','Я начинаю много нового, но довожу до конца меньше половины.'],
+['life','n','Мне знакомо чувство «почти»: почти похудел, почти выучил, почти начал своё дело.'],
+['life','n','Я откладываю важное на «потом»: когда будут деньги, время, когда дети подрастут.'],
+['life','n','Мне спокойнее ничем не рисковать и держать всё под контролем, чем пробовать и ошибаться.'],
+['life','l','Я делаю то, что вредит мне (здоровью, деньгам, планам), хотя заранее понимаю, чем это кончится.'],
+['life','l','Внутри звучит: «Со мной всегда так» или «У меня всё равно ничего не получится».'],
+['life','l','Я чувствую, что жизнь происходит со мной, а не я управляю ею.'],
+['life','l','Когда у меня что-то хорошо получается, я жду подвоха или сам всё порчу.']
+];
+const PORT={
+w:{t:'Сценарий победителя',core:'Эрик Берн определял победителя просто: это человек, который достигает поставленных целей. Он не обязательно всегда выигрывает. Он знает, чего хочет, ставит конкретные цели, а если проигрывает, то знает, что делать дальше, и не делает из этого драмы.',
+ sign:['Говорит: «Я ошибся. В следующий раз буду знать».','Ставит цели с понятным критерием и сроком.','Рискует осознанно: знает цену проигрыша и готов её заплатить.','Не тратит силы на поиск виноватых.'],
+ grow:['Не путайте победу с перегрузом: победитель ставит цели и для отдыха, отношений, здоровья.','Проверяйте, свои ли это цели или ожидания родителей и окружения.','Делитесь опытом: в клубе ваш взгляд может стать опорой для других.']},
+n:{t:'Сценарий непобедителя',core:'По Берну, непобедитель «трудится не покладая рук, чтобы остаться на том же месте». Он не проигрывает по-крупному, но и не выигрывает. Жизнь спокойная и предсказуемая, а большие желания откладываются на потом. Это самый незаметный сценарий: со стороны всё «нормально».',
+ sign:['Говорит: «Ну, по крайней мере, я…», «Зато стабильно».','Притормаживает, когда успех становится заметным.','Избегает конфликтов и риска, даже когда цена бездействия выше.','Живёт в режиме «почти» и «потом».'],
+ grow:['Сформулируйте одну цель, которая немного пугает, с цифрой и сроком.','Спросите себя: что я теряю, оставаясь на месте? Посчитайте цену стабильности за 5 лет.','Проведите один отложенный разговор на этой неделе.','Замечайте фразу «по крайней мере» и заменяйте её на «в следующий раз я…».']},
+l:{t:'Сценарий неудачника',core:'Берн называл неудачником того, кто не достигает поставленных целей и снова и снова оказывается в похожих потерях. Важно: это не про способности и не приговор. Это повторяющийся сюжет, который человек когда-то, ещё в детстве, принял как «так устроена моя жизнь». Сценарий можно переписать.',
+ sign:['Говорит: «Если бы…», «Да, но…», «Со мной всегда так».','Повторяет один и тот же сюжет с разными людьми и в разных делах.','Видит причину неудач во внешнем мире.','Портит успех, когда он уже рядом.'],
+ grow:['Найдите свой повторяющийся сюжет: что случается снова и снова? Что вы делаете перед этим?','Замените «если бы» на «что я могу сделать сейчас».','Начните с маленьких целей, которые точно можно достичь за неделю, и фиксируйте победы.','Если сюжет тяжёлый и повторяется годами, стоит поработать с психологом: так сценарий меняется быстрее.']}
+};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+let S;
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function reset(){S={ph:'intro',i:0,order:shuffle(Q.length),ans:{}};render()}
+function hud(){const n=Object.keys(S.ans).length;$('#pg').style.width=(S.ph==='res'?100:n/Q.length*100)+'%';$('#cnt').textContent=S.ph==='q'?`${S.i+1} / ${Q.length}`:S.ph==='res'?'Готово':''}
+function render(){hud();const a=$('#app');a.innerHTML=S.ph==='intro'?intro():S.ph==='q'?ques():res();if(S.ph==='res')requestAnimationFrame(()=>document.querySelectorAll('.track span').forEach(x=>x.style.width=x.dataset.w));const f=a.querySelector('.opt.sel')||a.querySelector('.opt');if(f&&S.ph==='q')f.focus({preventScroll:true})}
+
+function intro(){return`<h1>По какому сценарию я живу</h1>
+<p class="lead">Эрик Берн считал, что каждый человек в детстве выбирает сценарий жизни и потом, сам того не замечая, живёт по нему: в работе, деньгах, отношениях. Он выделял три типа сценариев.</p>
+<div class="trio"><div class="sc" style="--c:var(--win)"><b>Победитель</b><span>Достигает поставленных целей.</span><q>«В следующий раз буду знать».</q></div><div class="sc" style="--c:var(--non)"><b>Непобедитель</b><span>Много трудится, чтобы остаться на месте.</span><q>«Ну, по крайней мере…»</q></div><div class="sc" style="--c:var(--los)"><b>Неудачник</b><span>Повторяет похожие потери.</span><q>«Если бы…»</q></div></div>
+<h3>Как проходить</h3>
+<ol class="rules"><li>Будет ${Q.length} утверждений про работу и деньги, отношения и вас самих. Это займёт 7–10 минут.</li><li>Для каждого выберите, <b>как часто</b> это про вас: от «Никогда» до «Почти всегда».</li><li>Отвечайте, как есть на самом деле, а не как хотелось бы. Первый ответ обычно самый честный.</li><li>Если ситуация вам незнакома, выберите, как бы вы скорее всего поступили.</li></ol>
+<p class="lead">Это инструмент для самонаблюдения, а не диагноз. Сценарий — не приговор: Берн писал, что его можно осознать и переписать.</p>
+<div class="acts"><button class="btn main" data-a="go">Начать тест</button></div>`}
+
+function ques(){const k=S.order[S.i],q=Q[k],v=S.ans[k];
+ return`<div class="card"><span class="sph">${SPH[q[0]]}</span><p class="st">${q[2]}</p>
+ <div class="scale" role="radiogroup" aria-label="Как часто это про вас">${SCALE.map((t,j)=>`<button class="opt ${v===j?'sel':''}" style="--k:${j}" role="radio" aria-checked="${v===j}" data-a="ans" data-v="${j}"><i aria-hidden="true"></i>${t}</button>`).join('')}</div>
+ <div class="nav"><button class="btn sm" data-a="back" ${S.i?'':'disabled'}>← Назад</button><span class="hint">Можно нажимать клавиши 1–5</span></div></div>`}
+
+function calc(){const r={},sp={};
+ for(const s in SC){r[s]=0}for(const p in SPH){sp[p]={w:0,n:0,l:0}}
+ Q.forEach((q,k)=>{const v=S.ans[k]||0;r[q[1]]+=v;sp[q[0]][q[1]]+=v});
+ const pc=x=>Math.round(x/(Q.length/3*4)*100),pcs=x=>Math.round(x/16*100);
+ const tot={};for(const s in r)tot[s]=pc(r[s]);const sph={};for(const p in sp){sph[p]={};for(const s in SC)sph[p][s]=pcs(sp[p][s])}
+ return{tot,sph}}
+const lead=o=>Object.keys(o).sort((a,b)=>o[b]-o[a])[0];
+
+function res(){const {tot,sph}=calc(),order=Object.keys(tot).sort((a,b)=>tot[b]-tot[a]),L=order[0],gap=tot[order[0]]-tot[order[1]],P=PORT[L];
+ const mixed=gap<8;
+ const head=mixed?`Смешанный сценарий: ${SC[order[0]][0].toLowerCase()} и ${SC[order[1]][0].toLowerCase()}`:P.t;
+ const note=mixed?`Два сценария у вас почти равны. Так бывает часто: в одной сфере жизни человек ведёт себя как победитель, в другой — по другому сценарию. Посмотрите таблицу по сферам ниже: там видно, где какой сценарий включается.`:P.core;
+ const weak=[];for(const p in sph){const t=lead(sph[p]);if(t!=='w')weak.push(`${SPH[p]} — ${SC[t][0].toLowerCase()}`)}
+ return`<h2>Ваш результат</h2>
+ <section class="hero" style="--c:${SC[mixed?order[0]:L][1]}"><span class="lbl">Ведущий сценарий</span><h2>${head}</h2><p>${note}</p></section>
+ <section class="box"><h3>Профиль сценариев</h3><p class="lead">Насколько каждый сценарий проявляется в вашей жизни. У каждого человека есть все три — вопрос в пропорции.</p>
+ <div class="bars">${order.map(s=>`<div class="bar" style="--c:${SC[s][1]}"><b>${SC[s][0]}</b><div class="track"><span data-w="${tot[s]}%" style="width:0%"></span></div><em>${tot[s]}%</em></div>`).join('')}</div></section>
+ <section class="box"><h3>По сферам жизни</h3><div class="tw"><table><thead><tr><th>Сфера</th>${Object.keys(SC).map(s=>`<th><span class="dot" style="--c:${SC[s][1]}"></span>${SC[s][0]}</th>`).join('')}</tr></thead><tbody>${Object.keys(SPH).map(p=>{const t=lead(sph[p]);return`<tr><td>${SPH[p]}</td>${Object.keys(SC).map(s=>`<td class="${s===t?'top':''}" style="${s===t?'color:'+SC[s][1]:''}">${sph[p][s]}%</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+ <p class="lead">${weak.length?`Где включается не сценарий победителя: <b>${weak.join('; ')}</b>. С этих сфер стоит начать.`:'Во всех трёх сферах ведёт сценарий победителя.'}</p></section>
+ ${order.map((s,j)=>{const p=PORT[s];return`<details class="box port" style="--c:${SC[s][1]}" ${j===0?'open':''}><summary>${p.t} · ${tot[s]}%</summary><p>${p.core}</p><h3>Как узнать</h3><ul>${p.sign.map(x=>`<li>${x}</li>`).join('')}</ul><h3>${s==='w'?'Как укрепить':'Как переписать'}</h3><ul>${p.grow.map(x=>`<li>${x}</li>`).join('')}</ul></details>`}).join('')}
+ <section class="box"><h3>Вопросы для себя или для обсуждения в клубе</h3><ul>
+ <li>Какую фразу я говорю себе чаще всего: «в следующий раз буду знать», «по крайней мере» или «если бы»?</li>
+ <li>Какой сюжет в моей жизни повторяется? Когда он появился впервые?</li>
+ <li>Что говорили в моей семье про деньги, успех и риск? Чьими словами я сейчас думаю?</li>
+ <li>Какую одну цель я поставлю на ближайший месяц, с цифрой и сроком?</li></ul></section>
+ <div class="acts"><button class="btn main" data-a="copy">Скопировать результат</button><button class="btn" data-a="again">Пройти заново</button></div>
+ <p class="lead" id="copyout" hidden></p>`}
+
+function summary(){const {tot,sph}=calc();return `Мой сценарий по Берну: победитель ${tot.w}%, непобедитель ${tot.n}%, неудачник ${tot.l}%. `+Object.keys(SPH).map(p=>`${SPH[p]}: ${SC[lead(sph[p])][0].toLowerCase()}`).join('; ')+'.'}
+const A={
+ go(){S.ph='q';S.i=0;render();scrollTo(0,0)},
+ ans(v){if(S.lock)return;S.lock=1;S.ans[S.order[S.i]]=+v;render();setTimeout(()=>{S.lock=0;if(S.ph!=='q')return;if(S.i<Q.length-1){S.i++}else{S.ph='res';scrollTo(0,0)}render()},RM?0:220)},
+ back(){if(S.i){S.i--;render()}},
+ copy(_,b){const t=summary(),o=$('#copyout');const ok=()=>{b.textContent='Скопировано'};
+  const fb=()=>{o.hidden=false;o.textContent=t;const r=document.createRange();r.selectNodeContents(o);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Выделите текст ниже и скопируйте'};
+  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}},
+ again(_,b){if(b.dataset.sure){reset();scrollTo(0,0)}else{b.dataset.sure=1;b.textContent='Точно заново? Нажмите ещё раз'}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('keydown',e=>{if(S.ph!=='q')return;const n=+e.key;if(n>=1&&n<=5)A.ans(n-1);if(e.key==='Backspace')A.back()});
+reset();
+</script>
+</body>
+</html>
