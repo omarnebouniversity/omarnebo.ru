@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мои родительские запреты</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0e0c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e8c64f' stroke-width='7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one column. Intro → one statement per screen with a 5-step scale → top injunctions as cards with permission, then all 11 as bars */
+:root{--bg:#F4F1EA;--surface:#FFFFFF;--ink:#1C1F2B;--muted:#5B6072;--line:#E0DACD;--acc:#24345C;--win:#2F7D55;--non:#B7791F;--los:#B0413E;--on:#FFFFFF;--shadow:rgba(28,31,43,.12);--display:'Unbounded',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141C;--surface:#1B1E2A;--ink:#EEEAE2;--muted:#A6AABA;--line:#2D3142;--acc:#8FA8E6;--win:#4CC27F;--non:#E3AE4A;--los:#EE7470;--on:#12141C;--shadow:rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141C;--surface:#1B1E2A;--ink:#EEEAE2;--muted:#A6AABA;--line:#2D3142;--acc:#8FA8E6;--win:#4CC27F;--non:#E3AE4A;--los:#EE7470;--on:#12141C;--shadow:rgba(0,0,0,.45);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:10px;flex-direction:row;align-items:center;gap:12px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.prog{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.prog span{display:block;height:100%;background:var(--acc);transition:width .35s}
+.cnt{font:600 14px var(--body);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+h1{font:800 clamp(28px,6.4vw,42px)/1.1 var(--display);margin:0;text-wrap:balance}
+h2{font:800 clamp(21px,4.6vw,26px)/1.2 var(--display);margin:0;text-wrap:balance}
+h3{font:600 17px/1.3 var(--display);margin:0}
+p{margin:0}.lead{color:var(--muted);max-width:62ch}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sc{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.sc b{font:800 15px var(--display);color:var(--c)}.sc span{font-size:14px;color:var(--muted)}.sc q{font-style:italic;font-size:14px}
+.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:62ch}
+.card{background:var(--surface);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:18px;box-shadow:0 10px 30px var(--shadow);animation:in .35s ease}
+@keyframes in{from{transform:translateY(10px);opacity:0}}
+.sph{align-self:flex-start;font:600 13px var(--body);padding:4px 12px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.st{font:600 clamp(19px,4.4vw,23px)/1.4 var(--display);text-wrap:pretty}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.opt{min-height:64px;padding:8px 4px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1.2 var(--body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .12s,border-color .15s,background .15s}
+.opt i{width:calc(10px + var(--k)*4px);height:calc(10px + var(--k)*4px);border-radius:50%;border:2px solid var(--acc);display:block}
+.opt:hover{transform:translateY(-2px);border-color:var(--acc)}
+.opt.sel{background:var(--acc);border-color:var(--acc);color:var(--on)}.opt.sel i{background:var(--on);border-color:var(--on)}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{min-height:50px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px var(--body);cursor:pointer;transition:transform .12s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}.btn:active:not(:disabled){transform:scale(.97)}.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn.sm{min-height:40px;font-size:14px;padding:0 14px}
+:focus-visible{outline:3px solid var(--non);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:12px;align-items:center}
+.bar b{font:600 15px var(--display);color:var(--c)}
+.track{height:16px;border-radius:8px;background:var(--line);overflow:hidden}.track span{display:block;height:100%;background:var(--c);border-radius:8px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar em{font:800 18px var(--display);font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.hero{background:var(--surface);border-radius:20px;padding:24px;border-left:8px solid var(--c);display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px var(--shadow)}
+.hero .lbl{color:var(--c)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;font-variant-numeric:tabular-nums}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:center}th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+td.top{font-weight:800}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.box ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+details.box summary{cursor:pointer;font:600 17px var(--display);list-style:none}
+details.box summary::after{content:" +";color:var(--muted)}details[open].box summary::after{content:" −"}
+.port{border-top:5px solid var(--c)}.port h3{color:var(--c)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:560px){.trio{grid-template-columns:1fr}.scale{grid-template-columns:1fr}.opt{flex-direction:row;justify-content:flex-start;min-height:52px;padding:0 16px;gap:12px}.opt i{width:16px;height:16px}.bar{grid-template-columns:1fr 54px}.bar .track{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.zcard{background:var(--surface);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px var(--shadow);border-top:6px solid var(--acc)}
+.zcard h2{font-size:22px}.zcard .lbl{color:var(--acc)}
+.said{display:flex;flex-wrap:wrap;gap:6px}.said span{background:var(--bg);border-radius:99px;padding:5px 12px;font-size:14px;font-style:italic}
+.perm{background:var(--acc);color:var(--on);border-radius:14px;padding:14px 16px;font:600 18px/1.35 var(--display)}
+.perm small{display:block;font:600 12px var(--body);text-transform:uppercase;letter-spacing:.07em;opacity:.85;margin-bottom:4px}
+.bar b{color:var(--ink)}.bar.hi b{color:var(--acc)}
+.zb{all:unset;box-sizing:border-box;display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:12px;align-items:center;cursor:pointer;padding:6px 8px;margin:0 -8px;border-radius:10px}
+.zb:hover,.zb.on{background:var(--bg)}.zb:focus-visible{outline:3px solid var(--non)}
+.zb b span{color:var(--muted);font-weight:400}
+@media (max-width:560px){.zb{grid-template-columns:1fr 54px}.zb .track{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="lbl">Запреты</span><div class="prog" aria-hidden="true"><span id="pg" style="width:0%"></span></div><span class="cnt" id="cnt"></span></div></header>
+<main class="wrap" id="app"></main>
+
+<script>
+const SCALE=['Никогда','Редко','Иногда','Часто','Почти всегда'];
+/* id, запрет, 3 утверждения, фразы из детства, как проявляется сейчас, герои, разрешение, практика */
+const Z=[
+['feel','«Не чувствуй»',['Мне трудно сказать, что я чувствую прямо сейчас.','Когда мне грустно или страшно, я «беру себя в руки» и делаю вид, что всё нормально.','Слёзы или злость при других для меня — почти стыд.'],
+ ['«Не реви»','«Мальчики не плачут»','«Не злись на маму»','«Нечего нюни распускать»'],
+ 'Чувства копятся и выходят взрывом или через тело: напряжение, усталость, болезни. В отношениях не хватает глубины: «у нас всё нормально».','Эльза, Электроник, Кай','Тебе можно чувствовать, говорить о своих чувствах и проявлять их. Чувства — это не опасно.','Три раза в день назови своё чувство одним словом: «злюсь», «радуюсь», «устал».'],
+['think','«Не думай»',['Принимая решение, я больше полагаюсь на мнение других, чем на своё.','В споре я быстро теряюсь и думаю: «наверное, они правы».','Мне кажется, что я «не очень умный» для серьёзных вопросов: деньги, бизнес, учёба.'],
+ ['«Не умничай»','«Не твоего ума дело»','«Я лучше знаю»','«Много будешь знать — скоро состаришься»'],
+ 'Человек сомневается в своём мнении и отдаёт решения другим: партнёру, начальнику, маме. У Штайнера это сценарий «Без разума».','Золушка, Аврора, Царь Салтан','Тебе можно думать своей головой и доверять своему мнению.','Прими одно решение на этой неделе сам, ни с кем не советуясь.'],
+['child','«Не будь ребёнком»',['Мне трудно просто дурачиться, играть, отдыхать без пользы.','С детства я чувствовал себя старше своих лет и отвечал за других.','Мне неловко, когда обо мне заботятся.'],
+ ['«Ты уже большой»','«Ты же старший»','«Хватит баловаться»','«Веди себя как взрослый»'],
+ 'Гиперответственность, неумение отдыхать и радоваться просто так. Человек заботится обо всех, а о себе — нет.','Дядя Фёдор, Иванушка из «Марьи-искусницы», Кит Ветрогон','Тебе можно играть, радоваться, принимать заботу и быть ребёнком.','Каждый день 30 минут делай что-то «бесполезное», только для удовольствия.'],
+['grow','«Не взрослей»',['Мне спокойнее, когда важные решения за меня принимает кто-то другой.','Я откладываю «взрослые» шаги: отвечать за свои деньги, жить отдельно, создать семью.','Мне знакомо чувство, что мама или папа расстроятся, если я стану слишком самостоятельным.'],
+ ['«Ты у меня ещё маленький»','«Без меня пропадёшь»','«Куда ты без мамы»','«Не торопись взрослеть»'],
+ 'Зависимость от родителей или партнёра, страх ответственности. Отделиться — значит предать.','Питер Пэн, Рапунцель, Карлсон','Тебе можно расти, отделяться, принимать собственные решения и оставаться любимым.','Возьми на себя одно взрослое дело, которое обычно делает за тебя кто-то другой.'],
+['success','«Не достигай успеха»',['Когда цель почти достигнута, у меня что-то идёт не так.','Мне неловко зарабатывать больше, чем мои родители.','Я обесцениваю свои достижения: «повезло», «ничего особенного».'],
+ ['«Не выпендривайся»','«Выше головы не прыгнешь»','«Деньги портят людей»','«Ты что, лучше других?»'],
+ 'Срывы перед финишем, «потолок» дохода, обесценивание. Это сценарий «Чуть-чуть не», как у Сизифа.','Волк из «Ну, погоди!», Толстопуз, Зигзаг Маккряк','Тебе можно добиваться успеха — и тебя будут любить.','Каждый вечер записывай три своих достижения за день — без слова «но».'],
+['do','«Не делай»',['Я долго сомневаюсь и откладываю, прежде чем начать что-то новое.','Мне кажется: если я начну действовать, обязательно случится что-то плохое.','Я много планирую, но мало делаю.'],
+ ['«Не трогай — сломаешь»','«Сиди тихо»','«Не лезь»','«Лучше не надо, мало ли что»'],
+ 'Прокрастинация, страх ошибки, жизнь «на печи» в ожидании правильного момента.','Емеля, Илья Муромец, Колдун из мишек Гамми','Тебе можно действовать, ошибаться и пробовать снова. Ошибки — это нормально.','Выбери дело, которое давно откладываешь, и сделай первый шаг за 10 минут.'],
+['important','«Не будь значимым»',['Мне неловко быть в центре внимания.','Я редко говорю вслух о своих достижениях и желаниях.','Я соглашаюсь быть вторым, даже когда могу быть первым.'],
+ ['«Не высовывайся»','«Скромнее надо быть»','«Кто ты такой?»','«Будь как все»'],
+ 'Страх выступать и заявлять о себе, роль вечного помощника. Человек много делает, а лавры у других.','Царевна-лягушка, Вжик, Царевна-Лебедь','Тебе можно быть заметным, важным и проявляться.','Расскажи на этой неделе вслух о своём достижении — в клубе, в соцсетях или близким.'],
+['belong','«Не будь своим»',['В любой компании я чувствую себя немного чужим.','Мне трудно чувствовать себя частью команды или семьи.','Я часто ощущаю себя «не таким, как все».'],
+ ['«Ты не такой, как все»','«Мы — не они»','«Весь в отца» (с осуждением)','частые переезды, «ты здесь временно»'],
+ 'Одиночество даже в группе, поиск «своих», уход из коллективов. Ощущение «я не отсюда».','Гадкий утёнок, Чебурашка, Лунтик','Тебе можно принадлежать. Твоё место среди людей есть.','Скажи в клубе или в семье вслух: «Я здесь свой» — и заметь, что почувствуешь.'],
+['close','«Не будь близким»',['Когда отношения становятся очень близкими, мне хочется отдалиться.','Мне трудно доверять людям и рассказывать о себе по-настоящему.','Я рассчитываю только на себя: «никто не поможет».'],
+ ['«Никому не доверяй»','«Не выноси сор из избы»','«Не лезь с нежностями»','холодность и мало объятий'],
+ 'Дистанция в отношениях, уход при сближении, «всё сам». Близость кажется опасной.','Колобок, Бэтмен, Шрек','Тебе можно доверять себе и этому миру и быть близким. Близость безопасна.','Расскажи близкому человеку о себе что-то личное, что обычно держишь при себе.'],
+['healthy','«Не будь здоровым»',['Больше всего заботы я получаю, когда болею или у меня всё плохо.','Я отдыхаю, только когда заболеваю.','Мне легче пожаловаться, чем попросить прямо.'],
+ ['«Ой, бедненький»','«У нас в роду все болеют»','тепло и внимание — только во время болезни'],
+ 'Болезнь, усталость или проблемы становятся единственным «законным» способом получить заботу и отдых.','Настенька из «Морозко», Мамонтёнок, Фунтик','Тебе можно получать заботу, будучи здоровым.','Попроси о заботе или помощи прямо, когда у тебя всё в порядке.'],
+['self','«Не будь собой»',['Мне кажется, родители ждали от меня другого: другого характера, пола, судьбы.','Я подстраиваюсь под ожидания других и часто не знаю, чего хочу сам.','Меня сравнивали с другими детьми, и я чувствовал, что недостаточно хорош.'],
+ ['«Вот был бы ты как Вася»','«Мы ждали мальчика (девочку)»','«Будь как сестра»','«Ты не в нашу породу»'],
+ 'Жизнь по чужим ожиданиям, подстройка, ощущение «я не тот, кого ждали».','Фантагиро, Мулан, Аладдин','Тебе можно быть собой. Ты — тот, кого ждали. С тобой всё в порядке.','Запиши пять своих «я хочу» — тех, что не нужны никому, кроме тебя.']
+];
+const ST={"feel": ["Скажи одному человеку, что ты на самом деле чувствуешь, а не «всё нормально».", "Вечером запиши три чувства, которые были за день.", "Посмейся или поплачь, когда хочется, не сдерживаясь."], "think": ["Утром спроси себя: «Чего я хочу сегодня?» — и сделай хотя бы одно из этого.", "Когда сомневаешься, сначала ответь себе: «Что я сам думаю?» — и только потом спрашивай других."], "child": ["Посмотри любимый мультфильм из детства.", "Съешь любимое из детства, не думая о пользе.", "Скажи «хочу» вместо «надо» хотя бы раз за день."], "grow": ["Прими одно маленькое решение без чужого совета: что заказать, куда пойти, что надеть.", "Сдержи одно обещание, данное себе, даже маленькое."], "success": ["Когда тебя хвалят, скажи «спасибо» и не обесценивай.", "Расскажи о своём достижении вслух, без «да ничего особенного».", "Назови свою цену или своё условие, не извиняясь."], "do": ["Скажи «да» одному неожиданному предложению или приглашению.", "Проведи полчаса без плана: гуляй, куда хочется."], "important": ["Выскажи своё мнение первым — на встрече или в разговоре.", "Займи место в первом ряду или в центре.", "Надень то, что нравится, но обычно кажется «слишком ярким»."], "belong": ["Позвони человеку, по которому скучаешь, без повода.", "Предложи свою идею в клубе, на работе или в семье."], "close": ["Обними близкого на 20 секунд, не торопясь отпустить.", "Расскажи кому-то о своём страхе или сомнении, а не только об успехах.", "Когда хочется отдалиться, останься на 10 минут дольше и заметь, что происходит."], "healthy": ["Попроси о помощи в чём-то, с чем справился бы и сам.", "Купи себе маленькую радость без причины и без «я заслужил»."], "self": ["Скажи «нет» одной просьбе, которая тебе не подходит.", "Надень то, что нравится именно тебе.", "Утром спроси себя: «Чего я хочу сегодня?»"]};
+const Q=[];Z.forEach((z,i)=>z[2].forEach(t=>Q.push([i,t])));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+let S;
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function reset(){S={ph:'intro',i:0,order:shuffle(Q.length),ans:{},lock:0,open:null,anim:0};render()}
+function hud(){const n=Object.keys(S.ans).length;$('#pg').style.width=(S.ph==='res'?100:n/Q.length*100)+'%';$('#cnt').textContent=S.ph==='q'?`${S.i+1} / ${Q.length}`:S.ph==='res'?'Готово':''}
+function render(){hud();const a=$('#app');a.innerHTML=S.ph==='intro'?intro():S.ph==='q'?ques():res();if(S.ph==='res')requestAnimationFrame(()=>document.querySelectorAll('.track span').forEach(x=>x.style.width=x.dataset.w));const f=a.querySelector('.opt.sel')||a.querySelector('.opt');if(f&&S.ph==='q')f.focus({preventScroll:true})}
+
+function intro(){return`<h1>Мои родительские запреты</h1>
+<p class="lead">Эрик Берн писал, что родители программируют ребёнка в основном запретами: «Не опаздывай!», «Не будь дураком!». А разрешения звучат тихо, «как капли дождя». Самые сильные запреты передаются даже не словами, а взглядом, тоном, молчанием. Поэтому человек обычно их не помнит, но живёт по ним.</p>
+<p class="lead">Последователи Берна, Роберт и Мэри Гулдинг, описали основные запреты. Этот тест помогает найти свои — через то, как вы живёте сейчас.</p>
+<h3>Как проходить</h3>
+<ol class="rules"><li>${Q.length} утверждений, 5–7 минут.</li><li>Для каждого выберите, как часто это про вас: от «Никогда» до «Почти всегда».</li><li>Отвечайте про то, как есть, а не как хотелось бы.</li></ol>
+<p class="lead">Это материал для самонаблюдения, а не диагноз. Запрет — это не приговор, а детское решение, которое можно пересмотреть. Самый глубокий запрет — «Не существуй» — в тест не включён: с ним работают только с психологом. Если вам знакомы мысли «лучше бы меня не было», обязательно поговорите со специалистом.</p>
+<div class="acts"><button class="btn main" data-a="go">Начать тест</button></div>`}
+
+function ques(){const k=S.order[S.i],q=Q[k],v=S.ans[k];
+ return`<div class="card"><p class="st">${q[1]}</p>
+ <div class="scale" role="radiogroup" aria-label="Как часто это про вас">${SCALE.map((t,j)=>`<button class="opt ${v===j?'sel':''}" style="--k:${j}" role="radio" aria-checked="${v===j}" data-a="ans" data-v="${j}"><i aria-hidden="true"></i>${t}</button>`).join('')}</div>
+ <div class="nav"><button class="btn sm" data-a="back" ${S.i?'':'disabled'}>← Назад</button><span class="hint">Можно нажимать клавиши 1–5</span></div></div>`}
+
+function calc(){const r=Z.map(()=>0);Q.forEach((q,k)=>{r[q[0]]+=S.ans[k]||0});return r.map(x=>Math.round(x/12*100))}
+function card(i,p){const z=Z[i];return`<article class="zcard"><span class="lbl">Запрет · ${p}%</span><h2>${z[1]}</h2>
+ <div><b>Как это могло звучать в детстве</b><div class="said" style="margin-top:6px">${z[3].map(x=>`<span>${x}</span>`).join('')}</div></div>
+ <p><b>Как проявляется сейчас.</b> ${z[4]}</p>
+ <p class="lead">Похожие герои: ${z[5]}.</p>
+ <div class="perm"><small>Разрешение</small>${z[6]}</div>
+ <p><b>Практика на неделю.</b> ${z[7]}</p>
+ <div><b>Маленькие шаги</b><ul style="margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px">${(ST[z[0]]||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`}
+
+function res(){const pc=calc(),ord=pc.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]),strong=ord.filter(x=>x[0]>=50),top=(strong.length?strong:ord).slice(0,3);
+ return`<h2>Ваши главные запреты</h2>
+ <p class="lead">${strong.length?`Сильнее всего у вас звучат ${top.length===1?'этот запрет':'эти запреты'}. Прочитайте фразы из детства: узнаёте чей-то голос?`:'Ярко выраженных запретов тест не нашёл: все ниже 50%. Ниже три, которые звучат сильнее остальных.'}</p>
+ ${top.map(x=>card(x[1],x[0])).join('')}
+ <section class="box"><h3>Все запреты</h3><p class="lead">Нажмите на любой запрет, чтобы прочитать о нём подробнее.</p><div class="bars">${ord.map(([p,i])=>`<button class="bar zb ${top.some(t=>t[1]===i)?'hi':''} ${S.open===i?'on':''}" style="--c:var(--acc)" data-a="open" data-v="${i}" aria-expanded="${S.open===i}"><b>${Z[i][1]} <span aria-hidden="true">${S.open===i?'−':'+'}</span></b><div class="track"><span data-w="${p}%" style="width:${S.anim?p+'%':'0%'}"></span></div><em>${p}%</em></button>${S.open===i?card(i,p):''}`).join('')}</div></section>
+ <section class="box"><h3>Как работать с запретом, по Берну</h3><ul>
+ <li><b>Узнать голос.</b> Чьи это слова? Мамы, папы, бабушки? Запрет часто идёт от Ребёнка в родителе: от его страха, усталости, ревности.</li>
+ <li><b>Дать себе разрешение.</b> Берн называл разрешение главным инструментом выхода из сценария. Оно звучит как «Тебе можно…» и, как лицензия на рыбалку, не обязывает, а даёт выбор.</li>
+ <li><b>Попросить разрешение у группы.</b> Разрешение, сказанное другим человеком, глядя в глаза, работает сильнее, чем сказанное себе.</li>
+ <li><b>Сделать маленький шаг.</b> Практика на неделю нужна, чтобы новое решение закрепилось в жизни, а не осталось мыслью.</li></ul></section>
+ <section class="box"><h3>Вопросы для себя или для обсуждения в клубе</h3><ul>
+ <li>Какая фраза из детства отозвалась сильнее всего? Кто её говорил?</li>
+ <li>Где этот запрет мешает мне сейчас: в деньгах, в отношениях, в отношении к себе?</li>
+ <li>Что я получаю, выполняя этот запрет? От чего он меня защищает?</li>
+ <li>Что я сделаю по-другому, если действительно разрешу себе?</li></ul></section>
+ <div class="acts"><button class="btn main" data-a="copy">Скопировать результат</button><button class="btn" data-a="again">Пройти заново</button></div>
+ <p class="lead" id="copyout" hidden></p>`}
+
+function summary(){const pc=calc(),ord=pc.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]).slice(0,3);return'Мои главные запреты: '+ord.map(([p,i])=>`${Z[i][1]} ${p}% — разрешение: ${Z[i][6]}`).join('; ')}
+const A={
+ go(){S.ph='q';S.i=0;render();scrollTo(0,0)},
+ ans(v){if(S.lock)return;S.lock=1;S.ans[S.order[S.i]]=+v;render();setTimeout(()=>{S.lock=0;if(S.ph!=='q')return;if(S.i<Q.length-1){S.i++}else{S.ph='res';scrollTo(0,0)}render()},RM?0:220)},
+ back(){if(S.i){S.i--;render()}},
+ open(v){const y=scrollY;S.anim=1;S.open=S.open===+v?null:+v;render();scrollTo(0,y)},
+ copy(_,b){const t=summary(),o=$('#copyout');const fb=()=>{o.hidden=false;o.textContent=t;const r=document.createRange();r.selectNodeContents(o);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Выделите текст ниже и скопируйте'};
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent='Скопировано'},fb)}catch(e){fb()}},
+ again(_,b){if(b.dataset.sure){reset();scrollTo(0,0)}else{b.dataset.sure=1;b.textContent='Точно заново? Нажмите ещё раз'}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('keydown',e=>{if(S.ph!=='q')return;const n=+e.key;if(n>=1&&n<=5)A.ans(n-1);if(e.key==='Backspace')A.back()});
+reset();
+</script>
+</body>
+</html>
