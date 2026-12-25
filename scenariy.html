@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>По какому сценарию я живу</title>
-<meta name="robots" content="noindex,nofollow">
+<title>По какому сценарию я живу. Тест — Омар Зейналов</title>
+<meta name="description" content="Бесплатный тест на 36 вопросов: победитель, непобедитель или неудачник, по Эрику Берну. Займёт около 7 минут.">
+<link rel="canonical" href="https://omarnebo.ru/scenariy">
+<meta property="og:type" content="website"><meta property="og:url" content="https://omarnebo.ru/scenariy"><meta property="og:title" content="По какому сценарию я живу. Тест — Омар Зейналов"><meta property="og:description" content="Бесплатный тест на 36 вопросов: победитель, непобедитель или неудачник, по Эрику Берну. Займёт около 7 минут."><meta property="og:image" content="https://omarnebo.ru/og-glavnaya.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0e0c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e8c64f' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -68,9 +70,10 @@ details.box summary::after{content:" +";color:var(--muted)}details[open].box sum
 @media (max-width:560px){.trio{grid-template-columns:1fr}.scale{grid-template-columns:1fr}.opt{flex-direction:row;justify-content:flex-start;min-height:52px;padding:0 16px;gap:12px}.opt i{width:16px;height:16px}.bar{grid-template-columns:1fr 54px}.bar .track{grid-column:1/-1;grid-row:2}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script src="/site.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap"><span class="lbl">Сценарий</span><div class="prog" aria-hidden="true"><span id="pg" style="width:0%"></span></div><span class="cnt" id="cnt"></span></div></header>
+<header class="top"><div class="wrap"><a class="lbl" href="/besplatno" style="text-decoration:none">← тесты</a><div class="prog" aria-hidden="true"><span id="pg" style="width:0%"></span></div><span class="cnt" id="cnt"></span></div></header>
 <main class="wrap" id="app"></main>
 
 <script>
@@ -173,6 +176,7 @@ function res(){const {tot,sph}=calc(),order=Object.keys(tot).sort((a,b)=>tot[b]-
  <li>Какой сюжет в моей жизни повторяется? Когда он появился впервые?</li>
  <li>Что говорили в моей семье про деньги, успех и риск? Чьими словами я сейчас думаю?</li>
  <li>Какую одну цель я поставлю на ближайший месяц, с цифрой и сроком?</li></ul></section>
+ ${window.testCta?testCta("По какому сценарию я живу",1):""}
  <div class="acts"><button class="btn main" data-a="copy">Скопировать результат</button><button class="btn" data-a="again">Пройти заново</button></div>
  <p class="lead" id="copyout" hidden></p>`}
 

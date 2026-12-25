@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Кто во мне главный</title>
-<meta name="robots" content="noindex,nofollow">
+<title>Кто во мне главный? Тест — Омар Зейналов</title>
+<meta name="description" content="Бесплатный тест на 12 ситуаций: кто в тебе главный, Родитель, Взрослый или Дитя. Займёт 3 минуты.">
+<link rel="canonical" href="https://omarnebo.ru/test">
+<meta property="og:type" content="website"><meta property="og:url" content="https://omarnebo.ru/test"><meta property="og:title" content="Кто во мне главный? Тест — Омар Зейналов"><meta property="og:description" content="Бесплатный тест на 12 ситуаций: кто в тебе главный, Родитель, Взрослый или Дитя. Займёт 3 минуты."><meta property="og:image" content="https://omarnebo.ru/og-glavnaya.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0e0c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e8c64f' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -42,6 +44,7 @@ h2{font:600 clamp(20px,5vw,24px)/1.3 var(--display);margin:0;text-wrap:balance}
 .card p{margin:0;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script src="/site.js"></script>
 </head>
 <body>
 <main class="wrap" id="app"></main>
@@ -66,18 +69,19 @@ const Q=[
 let i=0,score={p:0,a:0,c:0},order=[];
 const app=document.getElementById('app');
 const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
-function intro(){app.innerHTML=`<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><h1>Кто во мне главный?</h1><p class="lead">12 ситуаций. Выбирайте не как правильно, а как вы <b>обычно</b> поступаете. Займёт 2–3 минуты.</p><p class="lead">В конце вы увидите, какое эго-состояние у вас сильнее всего, а какое — ваша зона роста.</p><button class="btn" id="go">Начать тест</button>`;document.getElementById('go').onclick=()=>{i=0;score={p:0,a:0,c:0};order=Q.map(q=>shuffle(q[1]));ask()}}
+function intro(){app.innerHTML=`<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><a href="/besplatno" style="color:inherit;text-decoration:none">← все тесты</a><h1>Кто во мне главный?</h1><p class="lead">12 ситуаций. Выбирайте не как правильно, а как вы <b>обычно</b> поступаете. Займёт 2–3 минуты.</p><p class="lead">В конце вы увидите, какое эго-состояние у вас сильнее всего, а какое — ваша зона роста.</p><button class="btn" id="go">Начать тест</button>`;document.getElementById('go').onclick=()=>{i=0;score={p:0,a:0,c:0};order=Q.map(q=>shuffle(q[1]));ask()}}
 function ask(){const q=Q[i];app.innerHTML=`<div class="count">Вопрос ${i+1} из ${Q.length}</div><div class="bar"><span style="width:${i/Q.length*100}%"></span></div><h2>${q[0]}</h2><div class="opts">${order[i].map((o,k)=>`<button class="opt" data-k="${o[0]}">${o[1]}</button>`).join('')}</div>${i?'<button class="btn ghost" id="back">Назад</button>':''}`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{order[i].pick=b.dataset.k;score[b.dataset.k]++;i++;i<Q.length?ask():result()});
  const bk=document.getElementById('back');if(bk)bk.onclick=()=>{i--;score[order[i].pick]--;ask()};app.querySelector('.opt').focus({preventScroll:true});scrollTo(0,0)}
 function pct(){const t=Q.length,raw=Object.entries(score).map(([k,v])=>({k,x:v*100/t,f:Math.floor(v*100/t)}));let left=100-raw.reduce((a,r)=>a+r.f,0);raw.sort((a,b)=>(b.x-b.f)-(a.x-a.f)).forEach(r=>{if(left>0){r.f++;left--}});const o={};raw.forEach(r=>o[r.k]=r.f);return o}
 function result(){const P=pct(),ks=['p','a','c'],min=Math.min(...ks.map(k=>score[k])),max=Math.max(...ks.map(k=>score[k]));
  const low=ks.filter(k=>score[k]===min),high=ks.filter(k=>score[k]===max),z=low[0];
- app.innerHTML=`<div class="zone" style="background:var(${S[z].v})"><small>Ваша зона роста</small><b>${low.map(k=>S[k].n).join(' / ')}</b><span>${low.length>1?'Ничья: выберите сами, что качать.':'Скажите ведущему это слово.'}</span></div>
+ app.innerHTML=`<div class="zone" style="background:var(${S[z].v})"><small>Ваша зона роста</small><b>${low.map(k=>S[k].n).join(' / ')}</b><span>${low.length>1?'Ничья: выберите сами, что качать.':'Сюда стоит смотреть в первую очередь.'}</span></div>
  <div class="res">${['p','a','c'].map(k=>`<div class="row"><div class="top"><span>${S[k].n}</span><b>${P[k]}%</b></div><div class="track"><div class="fill" data-w="${P[k]}" style="background:var(${S[k].v})"></div></div></div>`).join('')}</div>
  <div class="card"><p><b>Сильнее всего:</b> ${high.map(k=>S[k].n).join(' и ')}.</p></div>
  ${low.map(k=>`<div class="card"><b>${S[k].n}</b><p>${S[k].d}</p></div>`).join('')}
  <p class="lead">Это не диагноз, а зеркало. Нам нужны все трое: Дитя даёт энергию, Родитель — опору, Взрослый — решения.</p>
+ ${window.testCta?testCta("Кто во мне главный?",1):""}
  <button class="btn ghost" id="again">Пройти заново</button>`;
  requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));
  document.getElementById('again').onclick=intro;scrollTo(0,0)}

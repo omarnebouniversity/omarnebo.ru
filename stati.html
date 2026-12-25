@@ -12,14 +12,14 @@
 <meta property="og:title" content="Статьи Омара Зейналова">
 <meta property="og:description" content="Почему мы любим не тех и как выбрать себя. 5 статей с тестами.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Onest:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap">
 <style>
 /* Layout: одна колонка чтения ~68ch; широкие схемы до 960px; миф зачёркнут красным, правда — бирюзой; финальный CTA — тёмный блок */
 :root{color-scheme:dark;
   --paper:#0f0e0c; --card:#1a1814; --ink:#f3eee4; --muted:#a59e90; --rule:#302b23;
   --accent:#e8c64f; --accent-soft:rgba(232,198,79,.12); --ok:#8fcfb0; --ok-soft:rgba(143,207,176,.12);
   --cta-bg:#1a1814; --cta-fg:#f3eee4; --cta-muted:#a59e90;
-  --display:"Montserrat", system-ui, sans-serif; --body:"Onest", system-ui, sans-serif; --mono:"Onest", system-ui, sans-serif;
+  --display:"Oswald", system-ui, sans-serif; --body:"Montserrat", system-ui, sans-serif; --mono:"Montserrat", system-ui, sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -187,15 +187,15 @@ h1,h2{font-weight:800!important;letter-spacing:-.015em}h1{font-size:clamp(1.85re
 
 .sn{position:sticky;top:0;z-index:20;background:rgba(15,14,12,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #302b23}
 .sn-in{max-width:960px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.sn-logo{font:800 1.02rem/1 Montserrat,sans-serif;color:#f3eee4;text-decoration:none;text-transform:lowercase;letter-spacing:-.01em;white-space:nowrap}
+.sn-logo{font:700 1.02rem/1 Oswald,sans-serif;color:#f3eee4;text-decoration:none;text-transform:lowercase;letter-spacing:-.01em;white-space:nowrap}
 .sn-logo i{font-style:normal;color:#e8c64f}
 .sn nav{display:flex;gap:4px;align-items:center}
-.sn nav a{font:600 .88rem/1 Onest,sans-serif;color:#a59e90;text-decoration:none;padding:9px 10px;border-radius:999px;white-space:nowrap}
+.sn nav a{font:600 .88rem/1 Montserrat,sans-serif;color:#a59e90;text-decoration:none;padding:9px 10px;border-radius:999px;white-space:nowrap}
 .sn nav a:hover,.sn nav a[aria-current]{color:#f3eee4}
 .sn nav a.hl{color:#1a1500;background:#e8c64f}
 @media(max-width:420px){.sn-in{padding:10px 14px}.sn nav a{padding:8px 8px;font-size:.84rem}.sn-logo{font-size:.95rem}}
 .sf{border-top:1px solid #302b23;margin-top:40px}
-.sf-in{max-width:960px;margin:0 auto;padding:28px 20px 40px;display:grid;gap:10px;font:400 .9rem/1.55 Onest,sans-serif;color:#a59e90}
+.sf-in{max-width:960px;margin:0 auto;padding:28px 20px 40px;display:grid;gap:10px;font:400 .9rem/1.55 Montserrat,sans-serif;color:#a59e90}
 .sf-links{display:flex;flex-wrap:wrap;gap:6px 18px}
 .sf a{color:#f3eee4}
 </style>
@@ -211,10 +211,23 @@ h1,h2{font-weight:800!important;letter-spacing:-.015em}h1{font-size:clamp(1.85re
 .hc .go{font-weight:600;color:var(--accent);font-size:.92rem}
 @media (max-width:720px){.hub-hero{grid-template-columns:1fr}.hub-hero > img{max-width:340px}}
 </style>
-</head>
+<style>.hd,.ft{font-size:16px}.hd *,.ft *{box-sizing:border-box}:root{--head:Oswald,"Arial Narrow",Arial,sans-serif;--ink:#f3eee4;--gold:#e8c64f;--dark:#1a1500;--mu:#aaa294}.hd .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;background:#e8c64f;color:#1a1500;font-weight:700;text-decoration:none;text-transform:none;font-family:Montserrat,Arial,sans-serif}.hd{border:0;font-family:Montserrat,Arial,sans-serif}.g{color:#e8c64f}.ft{font-family:Montserrat,Arial,sans-serif;line-height:1.55}.ft .w{display:block;max-width:1160px;margin:0 auto;padding:0 24px}.ft p{margin:0}/* шапка */
+.hd{position:sticky;top:0;z-index:20;background:rgba(10,9,7,.92);backdrop-filter:blur(10px)}
+.hd>div{max-width:1240px;margin:auto;padding:14px clamp(20px,3vw,40px);display:flex;align-items:center;gap:26px;min-height:72px}
+.logo{font:700 25px/1 var(--head);text-transform:uppercase;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.hd nav{display:flex;align-items:center;gap:26px}.hd nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:10px 0}.hd nav a:not(.btn):hover,.hd nav a[aria-current]{color:var(--gold)!important}.hd .btn{min-height:44px;padding:10px 20px;font-size:15px}
+.hd .mb,.hd .only-m{display:none}
+@media(max-width:900px){.hd .only-m{display:block}.quick{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:12px 0}
+.hd .mb{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--gold);cursor:pointer}.hd>div{gap:14px;min-height:64px;padding-block:10px}
+.hd nav{display:none;position:absolute;inset:100% 0 auto;height:calc(100dvh - 64px);overflow:auto;background:#0f0e0c;flex-direction:column;align-items:stretch;gap:4px;padding:20px 20px 40px}.hd.open nav{display:flex}
+.hd nav a:not(.btn){font:700 27px/1.2 var(--head);text-transform:uppercase;padding:11px 0}.hd nav .btn{min-height:56px;font-size:17px;margin-top:16px}}
+/* подвал */
+.ft{border-top:1px solid #302b23;padding:34px 0 46px;font-size:15px;color:var(--mu)}.ft nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-bottom:14px}.ft nav a{color:var(--ink);padding:6px 0;text-decoration:none}.ft nav a:hover{color:var(--gold)}
+</style><script src="/site.js"></script></head>
 <body>
 
-<header class="sn"><div class="sn-in"><a class="sn-logo" href="/stati">омар <i>небо</i></a><nav aria-label="Разделы сайта"><a href="/stati" aria-current=page>статьи</a><a href="/">набор</a><a href="/razbor" class=hl>разбор</a></nav></div></header>
+<header class="hd"><div><a class="logo" href="/">омар <span class="g">небо</span></a><a class="quick only-m" href="/besplatno">бесплатно</a><button class="mb" type="button" aria-label="Открыть меню" aria-expanded="false"><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 2h22M2 10h22M2 18h22"/></svg></button>
+<nav aria-label="Разделы сайта"><a href="/besplatno">Бесплатно</a><a href="/#obo-mne">Обо мне</a><a href="/#otzyvy">Отзывы</a><a href="/konsultaciya">Консультация</a><a class="only-m" href="/konsultaciya#lichnaya">Личная работа</a><a class="only-m" href="/nabor">Набор «Отпустить»</a><a class="btn" href="/razbor">Бесплатный разбор</a></nav></div></header>
 <div class="progress" aria-hidden="true"></div>
 <div class="wrap">
   
@@ -223,14 +236,14 @@ h1,h2{font-weight:800!important;letter-spacing:-.015em}h1{font-size:clamp(1.85re
       <span class="eyebrow">Отношения · психология · самоценность</span>
       <h1>Статьи о том, почему мы любим не тех и как выбрать себя</h1>
       <p class="lead">Статьи с тестами и схемами. Выбери ту, что про тебя, пройди тест в конце, а если узнаешь себя — приходи на бесплатный разбор.</p>
-      <div class="byline"><img class="ava" src="/face.jpg" alt="" width="40" height="40"><b>Омар Зейналов</b><span>эксперт, предприниматель, наставник · 10+ лет · 10 000+ часов консультаций</span></div>
+      <div class="byline"><img class="ava" src="/face.jpg" alt="" width="40" height="40"><b>Омар Зейналов</b><span>наставник, коуч · 300+ учеников</span></div>
       <div class="btns"><a class="btn primary" href="#stati">Выбрать статью</a><a class="btn line" href="#cta">Бесплатный разбор</a></div>
     </div>
     <img src="/portrait.jpg" alt="Омар Зейналов" width="640" height="960">
   </header>
   <section id="stati" aria-labelledby="st-h" style="gap:14px">
     <h2 id="st-h">Статьи</h2>
-    <div class="hcards"><a class="hc nabor" href="/?utm_source=stati"><span class="eyebrow">Если сейчас расставание · 1 490 ₽</span><b>Набор «Отпустить и не повторить»</b><span class="d">Тест на 2 минуты, аудио моим голосом на вечер, когда тянет написать, протокол первых 72 часов и задания на 7 дней.</span><span class="go">Пройти тест →</span></a><a class="hc" href="/otpustit"><span class="eyebrow">Расставание</span><b>Отпустить по-настоящему: почему блокировка не работает</b><span class="d">Тест «держит ли тебя бывший» и 4 шага, чтобы закончить отношения в голове.</span><span class="go">Читать статью →</span></a><a class="hc" href="/zasluzhit"><span class="eyebrow">Самоценность</span><b>Почему ты бегаешь за теми, кто тебя не ценит, и сбегаешь от тех, кто любит</b><span class="d">Потолок любви к себе, эксперимент на Бали и тест «живёшь ли ты в заслуживании».</span><span class="go">Читать статью →</span></a><a class="hc" href="/babochki"><span class="eyebrow">Любовь</span><b>Бабочки в животе — это не любовь</b><span class="d">Любовь как решение, 8 видов любви по грекам и тест «любовь или зависимость».</span><span class="go">Читать статью →</span></a><a class="hc" href="/formula"><span class="eyebrow">Отношения</span><b>Почему он пропадает после близости</b><span class="d">Формула из пяти этапов, точка надлома и три свидания до близости.</span><span class="go">Читать статью →</span></a><a class="hc" href="/proekt"><span class="eyebrow">Выбор партнёра</span><b>Влюбилась в байкера, а теперь запрещаешь ему байк?</b><span class="d">Почему мужчина-проект становится бывшим и как быть услышанной без войны.</span><span class="go">Читать статью →</span></a><a class="hc" href="/celaya"><span class="eyebrow">Зависимость</span><b>Здоровые отношения начинаются там, где они тебе не нужны</b><span class="d">Лестница «минус, ноль, плюс» и упражнение «невидимый муж».</span><span class="go">Читать статью →</span></a></div>
+    <div class="hcards"><a class="hc nabor" href="/nabor?utm_source=stati"><span class="eyebrow">Если сейчас расставание · 1 490 ₽</span><b>Набор «Отпустить и не повторить»</b><span class="d">Тест на 2 минуты, аудио моим голосом на вечер, когда тянет написать, протокол первых 72 часов и задания на 7 дней.</span><span class="go">Пройти тест →</span></a><a class="hc" href="/otpustit"><span class="eyebrow">Расставание</span><b>Отпустить по-настоящему: почему блокировка не работает</b><span class="d">Тест «держит ли тебя бывший» и 4 шага, чтобы закончить отношения в голове.</span><span class="go">Читать статью →</span></a><a class="hc" href="/zasluzhit"><span class="eyebrow">Самоценность</span><b>Почему ты бегаешь за теми, кто тебя не ценит, и сбегаешь от тех, кто любит</b><span class="d">Потолок любви к себе, эксперимент на Бали и тест «живёшь ли ты в заслуживании».</span><span class="go">Читать статью →</span></a><a class="hc" href="/babochki"><span class="eyebrow">Любовь</span><b>Бабочки в животе — это не любовь</b><span class="d">Любовь как решение, 8 видов любви по грекам и тест «любовь или зависимость».</span><span class="go">Читать статью →</span></a><a class="hc" href="/formula"><span class="eyebrow">Отношения</span><b>Почему он пропадает после близости</b><span class="d">Формула из пяти этапов, точка надлома и три свидания до близости.</span><span class="go">Читать статью →</span></a><a class="hc" href="/proekt"><span class="eyebrow">Выбор партнёра</span><b>Влюбилась в байкера, а теперь запрещаешь ему байк?</b><span class="d">Почему мужчина-проект становится бывшим и как быть услышанной без войны.</span><span class="go">Читать статью →</span></a><a class="hc" href="/celaya"><span class="eyebrow">Зависимость</span><b>Здоровые отношения начинаются там, где они тебе не нужны</b><span class="d">Лестница «минус, ноль, плюс» и упражнение «невидимый муж».</span><span class="go">Читать статью →</span></a></div>
   </section>
   <section aria-labelledby="rv-h" style="gap:18px">
     <span class="eyebrow">Кейсы и отзывы</span>
@@ -278,11 +291,7 @@ h1,h2{font-weight:800!important;letter-spacing:-.015em}h1{font-size:clamp(1.85re
   </section>
 
 </div>
-<footer class="sf"><div class="sf-in">
-<div class="sf-links"><a href="/stati">Статьи</a><a href="/">Набор «Отпустить и не повторить»</a><a href="/razbor">Бесплатный разбор</a><a href="https://instagram.com/omar_nebo" target="_blank" rel="noopener">Instagram @omar_nebo</a></div>
-<span>Омар Зейналов — эксперт, предприниматель, наставник. 10+ лет работы с людьми, 10 000+ часов консультаций.</span>
-<span>Материалы носят образовательный характер и не заменяют психотерапию или медицинскую помощь.</span>
-</div></footer>
+<footer class="ft"><div class="w"><nav aria-label="Все страницы"><a href="/besplatno">Бесплатно: тесты и статьи</a><a href="/razbor">Бесплатный разбор</a><a href="/konsultaciya">Консультация</a><a href="/konsultaciya#lichnaya">Личная работа</a><a href="/nabor">Набор «Отпустить и не повторить»</a><a href="https://instagram.com/omar_nebo" target="_blank" rel="noopener">Instagram</a><a href="https://t.me/omarconsulting" target="_blank" rel="noopener">Telegram-канал</a><a href="https://www.youtube.com/@omarnebo" target="_blank" rel="noopener">YouTube</a></nav><p>Омар Зейналов, наставник, коуч.</p><p>Материалы и встречи носят образовательный характер и не заменяют психотерапию или медицинскую помощь.</p></div></footer>
 <script>
 (function(){
   var st=document.querySelector('.sticky-cta'),ct=document.getElementById('cta');

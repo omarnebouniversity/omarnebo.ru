@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Сказка моей жизни</title>
-<meta name="robots" content="noindex,nofollow">
+<title>Сказка моей жизни. Тест — Омар Зейналов</title>
+<meta name="description" content="Бесплатный тест: что о тебе говорят любимые герои детства. Выбери до 5 героев и посмотри свой сценарий.">
+<link rel="canonical" href="https://omarnebo.ru/skazka">
+<meta property="og:type" content="website"><meta property="og:url" content="https://omarnebo.ru/skazka"><meta property="og:title" content="Сказка моей жизни. Тест — Омар Зейналов"><meta property="og:description" content="Бесплатный тест: что о тебе говорят любимые герои детства. Выбери до 5 героев и посмотри свой сценарий."><meta property="og:image" content="https://omarnebo.ru/og-glavnaya.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0e0c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e8c64f' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -66,9 +68,10 @@ p{margin:0}.lead{color:var(--muted);max-width:62ch}
 @media (max-width:620px){.sph div{grid-template-columns:1fr;gap:2px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script src="/site.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap"><span class="lbl">Сказка моей жизни</span><div class="steps" aria-hidden="true"><i id="s1"></i><i id="s2"></i><i id="s3"></i></div></div></header>
+<header class="top"><div class="wrap"><a class="lbl" href="/besplatno" style="text-decoration:none">← тесты</a><div class="steps" aria-hidden="true"><i id="s1"></i><i id="s2"></i><i id="s3"></i></div></div></header>
 <main class="wrap" id="app"></main>
 <div class="bar" id="bar" hidden><div class="wrap"><span id="barTxt" class="lead"></span><button class="btn main" id="barBtn" data-a="toTime" disabled>Дальше</button></div></div>
 
@@ -339,6 +342,7 @@ function res(){const hs=S.sel.map(id=>H.find(h=>h[0]===id)),cnt={};hs.forEach(h=
  <li>Кем я себя чувствовал: героем, его другом, злодеем или зрителем?</li>
  <li>Как заканчивается история моего героя — и чем я хочу, чтобы закончилась моя?</li>
  <li>Какую новую сказку я бы написал про себя сегодня?</li></ul></section>
+ ${window.testCta?testCta("Сказка моей жизни",1):""}
  <div class="acts"><button class="btn main" data-a="copy">Скопировать итог</button><button class="btn" data-a="again">Пройти заново</button></div><p class="lead" id="copyout" hidden></p>`;
  return h}
 

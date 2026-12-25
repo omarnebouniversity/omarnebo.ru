@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Мои родительские запреты</title>
-<meta name="robots" content="noindex,nofollow">
+<title>Мои родительские запреты. Тест — Омар Зейналов</title>
+<meta name="description" content="Бесплатный тест на 33 вопроса: какие фразы из детства до сих пор тобой управляют. Займёт 5–7 минут.">
+<link rel="canonical" href="https://omarnebo.ru/zaprety">
+<meta property="og:type" content="website"><meta property="og:url" content="https://omarnebo.ru/zaprety"><meta property="og:title" content="Мои родительские запреты. Тест — Омар Зейналов"><meta property="og:description" content="Бесплатный тест на 33 вопроса: какие фразы из детства до сих пор тобой управляют. Займёт 5–7 минут."><meta property="og:image" content="https://omarnebo.ru/og-glavnaya.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0e0c'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e8c64f' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700&display=swap">
@@ -78,9 +80,10 @@ details.box summary::after{content:" +";color:var(--muted)}details[open].box sum
 .zb b span{color:var(--muted);font-weight:400}
 @media (max-width:560px){.zb{grid-template-columns:1fr 54px}.zb .track{grid-column:1/-1;grid-row:2}}
 </style>
+<script src="/site.js"></script>
 </head>
 <body>
-<header class="top"><div class="wrap"><span class="lbl">Запреты</span><div class="prog" aria-hidden="true"><span id="pg" style="width:0%"></span></div><span class="cnt" id="cnt"></span></div></header>
+<header class="top"><div class="wrap"><a class="lbl" href="/besplatno" style="text-decoration:none">← тесты</a><div class="prog" aria-hidden="true"><span id="pg" style="width:0%"></span></div><span class="cnt" id="cnt"></span></div></header>
 <main class="wrap" id="app"></main>
 
 <script>
@@ -168,6 +171,7 @@ function res(){const pc=calc(),ord=pc.map((p,i)=>[p,i]).sort((a,b)=>b[0]-a[0]),s
  <li>Где этот запрет мешает мне сейчас: в деньгах, в отношениях, в отношении к себе?</li>
  <li>Что я получаю, выполняя этот запрет? От чего он меня защищает?</li>
  <li>Что я сделаю по-другому, если действительно разрешу себе?</li></ul></section>
+ ${window.testCta?testCta("Мои родительские запреты",1):""}
  <div class="acts"><button class="btn main" data-a="copy">Скопировать результат</button><button class="btn" data-a="again">Пройти заново</button></div>
  <p class="lead" id="copyout" hidden></p>`}
 
